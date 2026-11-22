@@ -4,18 +4,17 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+import java.util.List;
 
 @Mod(EnhancedAttackIndicator.MODID)
 public class EnhancedAttackIndicator {
     public static final String MODID = "enhanced_attack_indicator";
 
 	public EnhancedAttackIndicator() {
-    		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
     		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, Config.SPEC);
 	}
 
@@ -62,14 +61,13 @@ public class EnhancedAttackIndicator {
         if (Config.SHOW_FOOD_AND_POTIONS.get()) {
             ItemStack stack = player.getUseItem();
             Item item = stack.getItem();
-            if (item.getFoodProperties() == null || item == Items.POTION) {
+            if (item.isEdible() || item == Items.POTION) {
                 float itemCooldown = (float) player.getUseItemRemainingTicks() / stack.getUseDuration();
                 return itemCooldown == 0.0F ? 1.0F : itemCooldown;
             }
         }
 
         /*
-
         if (Config.SHOW_ITEM_CONTAINER_FULLNESS.get()) {
             ItemStack stack = player.getMainHandItem();
             var container = stack.get(DataComponents.CONTAINER);
@@ -93,7 +91,7 @@ public class EnhancedAttackIndicator {
             }
         }
 
-         */
+        */
 
         if (Config.WEAPON_COOL_DOWN_IMPORTANCE.get() == Config.WeaponCoolDownImportance.MIDDLE && weaponShouldShow)
             return weaponCooldown(mainHand.getItem(), weaponProgress);
