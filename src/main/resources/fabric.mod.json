@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "enhanced_attack_indicator",
+  "version": "${version}",
+
+  "name": "Enhanced Attack Indicator",
+  "description": "Uses the attack indicator for more than just melee attacks",
+  "authors": [
+    "Minenash"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Minenash/Enhanced-Attack-Indicator",
+    "sources": "https://github.com/Minenash/Enhanced-Attack-Indicator",
+    "issues": "https://github.com/Minenash/Enhanced-Attack-Indicator/issues"
+  },
+
+  "license": "MIT",
+
+  "environment": "client",
+  "entrypoints": {
+    "client": [ "com.minenash.enhanced_attack_indicator.EnhancedAttackIndicator" ],
+    "modmenu": [ "com.minenash.enhanced_attack_indicator.config.ModMenuEntryPoint" ]
+  },
+  "mixins": [
+    "enhanced_attack_indicator.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "fabric": "*",
+    "minecraft": ">=1.21.6",
+    "java": ">=17"
+  }
+}
