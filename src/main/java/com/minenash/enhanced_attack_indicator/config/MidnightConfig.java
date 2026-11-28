@@ -353,6 +353,7 @@ public abstract class MidnightConfig {
         public static ButtonEntry create(List<ClickableWidget> buttons, Text text) {
             return new ButtonEntry(buttons, text);
         }
+
         public void render(DrawContext context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
             text.setY(y + 5);
             text.render(context, mouseX, mouseY, tickDelta);
@@ -360,6 +361,13 @@ public abstract class MidnightConfig {
         }
         public List<? extends Element> children() {return children;}
         public List<? extends Selectable> selectableChildren() {return children;}
+
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+            text.setY(getY() + 5);
+            text.render(context, mouseX, mouseY, tickDelta);
+            buttons.forEach(b -> { b.setY(getY()); b.render(context, mouseX, mouseY, tickDelta); });
+        }
     }
     @Retention(RetentionPolicy.RUNTIME) @Target(ElementType.FIELD) public @interface Entry {
         int width() default 100;

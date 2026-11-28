@@ -5,6 +5,7 @@ import com.minenash.enhanced_attack_indicator.config.Config;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.KineticWeaponComponent;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.*;
 
@@ -89,6 +90,15 @@ public class EnhancedAttackIndicator implements ClientModInitializer {
 				for (ItemStack item : bundle.iterate())
 					total += item.getCount();
 				return total / 64F;
+			}
+		}
+
+		if (Config.showSpearChargeAttackDurationRemaining){
+			ItemStack stack = player.getActiveItem();
+			KineticWeaponComponent kw = stack.get(DataComponentTypes.KINETIC_WEAPON);
+			if (kw != null && player.isUsingItem() && kw.damageConditions().isPresent()) {
+				float remain = (float) (kw.damageConditions().get().maxDurationTicks() - player.getItemUseTime()) / (kw.damageConditions().get().maxDurationTicks() - kw.delayTicks());
+				return remain >= 1.0F ? 2.0F : remain;
 			}
 		}
 

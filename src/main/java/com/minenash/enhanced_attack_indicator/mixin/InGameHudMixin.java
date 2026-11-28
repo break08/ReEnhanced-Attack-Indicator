@@ -5,7 +5,6 @@ import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
@@ -38,7 +37,8 @@ public class InGameHudMixin {
 		return false;
 	}
 
-	private static final Identifier CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE = Identifier.of("hud/crosshair_attack_indicator_full");
+	@Unique
+    private static final Identifier CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE = Identifier.of("hud/crosshair_attack_indicator_full");
 	@Inject(method = "renderCrosshair", at = @At(value = "TAIL"))
 	private void showPlus(DrawContext context, RenderTickCounter tickDelta, CallbackInfo info) {
 		if (renderFullness) {

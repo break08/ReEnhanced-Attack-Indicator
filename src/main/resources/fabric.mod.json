@@ -24,10 +24,11 @@
   "mixins": [
     "enhanced_attack_indicator.mixins.json"
   ],
+  "accessWidener": "enhanced_attack_indicator.classtweaker",
   "depends": {
     "fabricloader": "*",
     "fabric": "*",
-    "minecraft": ">=1.21.6",
+    "minecraft": ">=1.21.11",
     "java": ">=17"
   }
 }

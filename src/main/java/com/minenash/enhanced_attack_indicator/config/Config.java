@@ -15,4 +15,6 @@ public class Config extends MidnightConfig{
     @Entry public static boolean showSleep = true;
     @Entry public static boolean showItemContainerFullness = true;
 
+    // Custom
+    @Entry public static boolean showSpearChargeAttackDurationRemaining = true;
 }
