@@ -98,7 +98,7 @@ public class EnhancedAttackIndicator implements ClientModInitializer {
 			ItemStack stack = player.getActiveItem();
 			KineticWeapon kw = stack.get(KINETIC_WEAPON);
 			if (kw != null && player.isUsingItem() && kw.damageConditions().isPresent()) {
-				float remain = (float) (kw.damageConditions().get().maxDurationTicks() - stack.getUseDuration(player)) / (kw.damageConditions().get().maxDurationTicks() - kw.delayTicks());
+				float remain = (float) (kw.damageConditions().get().maxDurationTicks() - player.getTicksUsingItem()) / (kw.damageConditions().get().maxDurationTicks() - kw.delayTicks());
 				return remain >= 1.0F ? 2.0F : remain;
 			}
 		}

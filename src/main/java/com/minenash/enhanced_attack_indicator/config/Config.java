@@ -1,6 +1,5 @@
 package com.minenash.enhanced_attack_indicator.config;
 
-import com.minenash.enhanced_attack_indicator.EnhancedAttackIndicator;
 import dev.isxander.yacl3.api.NameableEnum;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
@@ -31,7 +30,7 @@ public class Config {
 
         @Override
         public Component getDisplayName() {
-            return Component.translatable("yacl3.config.stfu:config.weaponCoolDownImportance." + name().toLowerCase());
+            return Component.translatable("yacl3.config.enhanced_attack_indicator:config.weaponCoolDownImportance." + name().toLowerCase());
         }
     }
 

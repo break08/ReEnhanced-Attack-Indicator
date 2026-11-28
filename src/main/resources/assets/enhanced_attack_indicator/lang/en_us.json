@@ -1,16 +1,20 @@
 {
-  "enhanced_attack_indicator.midnightconfig.title": "Enhanced Attack Indicator",
-  "enhanced_attack_indicator.midnightconfig.showBlockBreaking": "Show Block Breaking Progress",
-  "enhanced_attack_indicator.midnightconfig.showRangeWeaponDraw": "Show Ranged Weapon Draw",
-  "enhanced_attack_indicator.midnightconfig.showItemCooldowns": "Show Item Cooldowns",
-  "enhanced_attack_indicator.midnightconfig.showFoodAndPotions": "Show Food & Potions",
-  "enhanced_attack_indicator.midnightconfig.disablePickaxesAndShovels": "Disable Pickaxe's & Shovel's Attack Cooldown",
-  "enhanced_attack_indicator.midnightconfig.disableAxes": "Disable Axe's Attack Cooldown",
-  "enhanced_attack_indicator.midnightconfig.weaponCoolDownImportance": "Attack Cooldown Priority",
-  "enhanced_attack_indicator.midnightconfig.showSleep": "Show Sleep Progress",
-  "enhanced_attack_indicator.midnightconfig.showSpearChargeAttackDurationRemaining": "Show Spear Charge Attack Duration Remaining",
-  "enhanced_attack_indicator.midnightconfig.showItemContainerFullness": "Show Shulker Fullness",
-  "enhanced_attack_indicator.midnightconfig.enum.WeaponCoolDownImportance.FIRST": "First",
-  "enhanced_attack_indicator.midnightconfig.enum.WeaponCoolDownImportance.MIDDLE": "Middle",
-  "enhanced_attack_indicator.midnightconfig.enum.WeaponCoolDownImportance.LAST": "Last"
+  "yacl3.config.enhanced_attack_indicator:config.title": "Enhanced Attack Indicator",
+
+  "yacl3.config.enhanced_attack_indicator:config.category.normal": "General",
+
+  "yacl3.config.enhanced_attack_indicator:config.weaponCoolDownImportance": "Attack Cooldown Priority",
+  "yacl3.config.enhanced_attack_indicator:config.disablePickaxesAndShovels": "Disable Pickaxe's & Shovel's Attack Cooldown",
+  "yacl3.config.enhanced_attack_indicator:config.disableAxes": "Disable Axe's Attack Cooldown",
+  "yacl3.config.enhanced_attack_indicator:config.showBlockBreaking": "Show Block Breaking Progress",
+  "yacl3.config.enhanced_attack_indicator:config.showRangeWeaponDraw": "Show Ranged Weapon Draw",
+  "yacl3.config.enhanced_attack_indicator:config.showItemCooldowns": "Show Item Cooldowns",
+  "yacl3.config.enhanced_attack_indicator:config.showFoodAndPotions": "Show Food & Potions",
+  "yacl3.config.enhanced_attack_indicator:config.showSleep": "Show Sleep Progress",
+  "yacl3.config.enhanced_attack_indicator:config.showItemContainerFullness": "Show Shulker Fullness",
+  "yacl3.config.enhanced_attack_indicator:config.showSpearChargeAttackDurationRemaining": "Show Spear Charge Attack Duration Remaining",
+
+  "yacl3.config.enhanced_attack_indicator:config.weaponCoolDownImportance.first": "First",
+  "yacl3.config.enhanced_attack_indicator:config.weaponCoolDownImportance.middle": "Middle",
+  "yacl3.config.enhanced_attack_indicator:config.weaponCoolDownImportance.last": "Last"
 }
