@@ -41,7 +41,7 @@ dependencies {
 	}
 
 	// YACL
-	implementation "maven.modrinth:1eAoo2KR:DoR7RYgi"
+	implementation "maven.modrinth:1eAoo2KR:s9SjoFu1"
 }
 
 processResources {
