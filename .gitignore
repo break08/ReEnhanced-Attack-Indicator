@@ -27,3 +27,4 @@ run/
 /run
 /.idea
 /run
+run/logs/debug-1.log.gz

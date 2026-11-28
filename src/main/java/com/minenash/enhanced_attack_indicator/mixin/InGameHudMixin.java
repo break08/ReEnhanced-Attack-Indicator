@@ -1,13 +1,13 @@
 package com.minenash.enhanced_attack_indicator.mixin;
 
 import com.minenash.enhanced_attack_indicator.EnhancedAttackIndicator;
-import net.minecraft.client.gl.RenderPipelines;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.hud.InGameHud;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.render.RenderTickCounter;
-import net.minecraft.entity.Entity;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,45 +15,40 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(InGameHud.class)
+@Mixin(Gui.class)
 public class InGameHudMixin {
 
 	@Unique boolean renderFullness = false;
 
-	@Redirect(method = "renderCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;getAttackCooldownProgress(F)F"))
-	private float setBarProgress(ClientPlayerEntity player, float baseTime) {
-
-		float progress = EnhancedAttackIndicator.getProgress(player.getAttackCooldownProgress(baseTime));
+	@Redirect(method = "extractCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getAttackStrengthScale(F)F"))
+	private float enhancedAttackIndicator$setBarProgress(LocalPlayer player, float baseTime) {
+		float progress = EnhancedAttackIndicator.getProgress(player.getAttackStrengthScale(baseTime));
 
 		if (progress == 2.0F)
 			renderFullness = true;
 
 		return progress == 2.0F ? 1.0F : progress;
-
 	}
 
-	@Redirect(method = "renderCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isAlive()Z"))
-	private boolean dontShowPlus(Entity _entity) {
+	@Redirect(method = "extractCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isAlive()Z"))
+	private boolean enhancedAttackIndicator$dontShowPlus(Entity _entity) {
 		return false;
 	}
 
-	@Unique
-    private static final Identifier CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE = Identifier.of("hud/crosshair_attack_indicator_full");
-	@Inject(method = "renderCrosshair", at = @At(value = "TAIL"))
-	private void showPlus(DrawContext context, RenderTickCounter tickDelta, CallbackInfo info) {
+	@Unique private static final Identifier CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE = Identifier.parse("hud/crosshair_attack_indicator_full");
+	@Inject(method = "extractCrosshair", at = @At(value = "TAIL"))
+	private void enhancedAttackIndicator$showPlus(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
 		if (renderFullness) {
-			int j = context.getScaledWindowHeight() / 2 - 7 + 16;
-			int k = context.getScaledWindowWidth() / 2 - 8;
-			context.drawGuiTexture(RenderPipelines.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE, k, j, 16, 16);
+			int j = guiGraphics.guiHeight() / 2 - 7 + 16;
+			int k = guiGraphics.guiWidth() / 2 - 8;
+			guiGraphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE, k, j, 16, 16);
 			renderFullness = false;
 		}
 	}
 
-	@Redirect(method = "renderHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;getAttackCooldownProgress(F)F"))
-	private float setHotBarProgress(ClientPlayerEntity player, float baseTime) {
-		float progress = EnhancedAttackIndicator.getProgress(player.getAttackCooldownProgress(baseTime));
+	@Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getAttackStrengthScale(F)F"))
+	private float enhancedAttackIndicator$setHotBarProgress(LocalPlayer player, float baseTime) {
+		float progress = EnhancedAttackIndicator.getProgress(player.getAttackStrengthScale(baseTime));
 		return progress == 2.0F ? 0.99F : progress;
 	}
-
-
 }
