@@ -74,7 +74,7 @@ public class EnhancedAttackIndicator implements ClientModInitializer {
 			ItemStack stack = player.getMainHandItem();
 			var container = stack.get(DataComponents.CONTAINER);
 			if (container != null) {
-				List<ItemStack> items = container.allItemsCopyStream().toList();
+				List<ItemStack> items = container.itemCopies().toList();
 				int total = 0;
 				int maxTotal = 64 * (27-items.size());
 				for (ItemStack item : items) {
