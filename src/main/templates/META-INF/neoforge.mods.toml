@@ -1,5 +1,6 @@
-
 license="${mod_license}"
+
+issueTrackerURL="https://github.com/break08/ReEnhanced-Attack-Indicator/issues"
 
 [[mods]] #mandatory
 
@@ -7,7 +8,11 @@ modId="${mod_id}" #mandatory
 
 version="${mod_version}" #mandatory
 
-displayName="${mod_name}" #mandatory
+displayName="${mod_name}"
+
+displayURL="https://www.curseforge.com/minecraft/mc-mods/reenhanced-attack-indicator/"
+
+iconFile="assets/enhanced_attack_indicator/icon.png"
 
 authors="break08"
 
@@ -15,22 +20,31 @@ description='''
 Uses the attack indicator for more than just melee attacks
 '''
 
+credits="Credit to Minenash"
+
 [[mixins]]
 config="${mod_id}.mixins.json"
 
 #[[accessTransformers]]
 #file="META-INF/accesstransformer.cfg"
 
-[[dependencies.${mod_id}]] #optional
+[[dependencies."${mod_id}"]] #optional
     modId="neoforge" #mandatory
     type="required" #mandatory
     versionRange="[${neo_version},)" #mandatory
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies."${mod_id}"]]
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId="yet_another_config_lib_v3"
+    type="required"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"

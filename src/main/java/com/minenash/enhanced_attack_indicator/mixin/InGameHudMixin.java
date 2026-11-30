@@ -18,14 +18,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Gui.class)
 public class InGameHudMixin {
 
-	@Unique boolean renderFullness = false;
+	@Unique boolean reEnhancedAttackIndicator$renderFullness = false;
 
 	@Redirect(method = "extractCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getAttackStrengthScale(F)F"))
 	private float enhancedAttackIndicator$setBarProgress(LocalPlayer player, float baseTime) {
 		float progress = EnhancedAttackIndicator.getProgress(player.getAttackStrengthScale(baseTime));
 
 		if (progress == 2.0F)
-			renderFullness = true;
+			reEnhancedAttackIndicator$renderFullness = true;
 
 		return progress == 2.0F ? 1.0F : progress;
 	}
@@ -38,11 +38,11 @@ public class InGameHudMixin {
 	@Unique private static final Identifier CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE = Identifier.parse("hud/crosshair_attack_indicator_full");
 	@Inject(method = "extractCrosshair", at = @At(value = "TAIL"))
 	private void enhancedAttackIndicator$showPlus(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-		if (renderFullness) {
+		if (reEnhancedAttackIndicator$renderFullness) {
 			int j = guiGraphics.guiHeight() / 2 - 7 + 16;
 			int k = guiGraphics.guiWidth() / 2 - 8;
 			guiGraphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_FULL_TEXTURE, k, j, 16, 16);
-			renderFullness = false;
+			reEnhancedAttackIndicator$renderFullness = false;
 		}
 	}
 

@@ -1,6 +1,6 @@
 package com.minenash.enhanced_attack_indicator;
 
-import net.fabricmc.api.ClientModInitializer;
+
 import com.minenash.enhanced_attack_indicator.config.Config;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -8,20 +8,25 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.KineticWeapon;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 import java.util.List;
 
 import static net.minecraft.core.component.DataComponents.KINETIC_WEAPON;
 
-public class EnhancedAttackIndicator implements ClientModInitializer {
-	@Override
-	public void onInitializeClient() {
+@Mod(value = "enhanced_attack_indicator", dist = Dist.CLIENT)
+public class EnhancedAttackIndicator {
+	public EnhancedAttackIndicator(IEventBus modEventBus, ModContainer modContainer) {
 		Config.HANDLER.load();
+		modContainer.registerExtensionPoint(IConfigScreenFactory.class,
+				(mod, parent) -> Config.HANDLER.generateGui().generateScreen(parent));
 	}
 
 	public static float getProgress(float weaponProgress) {
-
-
 		LocalPlayer player = Minecraft.getInstance().player;
 		ItemStack mainHand = player.getMainHandItem();
 		ItemStack offHand = player.getOffhandItem();
